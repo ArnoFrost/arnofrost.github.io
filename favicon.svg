@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .mark-bg { fill: #c45d3a; }
+    .mark-fg { fill: #faf9f5; }
+    .mark-cut { fill: #c45d3a; }
+    @media (prefers-color-scheme: dark) {
+      .mark-bg { fill: #e07a57; }
+      .mark-fg { fill: #141312; }
+      .mark-cut { fill: #e07a57; }
+    }
+  </style>
+  <rect class="mark-bg" width="64" height="64" rx="16" />
+  <path
+    class="mark-fg"
+    d="M16 14 L27 25 L37 25 L48 14 L50 32 L32 52 L14 32 Z"
+  />
+  <path class="mark-cut" d="M23 32 L28 34 L25 36 Z" />
+  <path class="mark-cut" d="M41 32 L36 34 L39 36 Z" />
+  <path class="mark-cut" d="M30 44 L34 44 L32 47 Z" />
+</svg>

@@ -1,0 +1,22 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 40 40"
+  width="26"
+  height="26"
+  fill="none"
+  aria-hidden="true"
+  class="shrink-0"
+>
+  <path
+    fill="#c45d3a"
+    d="M1 2 15 10H25L39 2 34 26 20 38 6 26Z"
+  />
+  <path
+    fill="#f4dfc4"
+    d="M5 21Q16 20 20 34Q24 20 35 21L20 38Z"
+  />
+  <path
+    fill="#342a24"
+    d="M16 32H24L20 38ZM9 16L16 19H12ZM31 16L24 19H28Z"
+  />
+</svg>

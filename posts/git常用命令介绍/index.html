@@ -1,0 +1,381 @@
+<!DOCTYPE html><html dir="ltr" lang="zh-CN" class="overflow-y-scroll motion-safe:scroll-smooth"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><link rel="canonical" href="https://arnofrost.github.io/posts/git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/"><meta name="generator" content="Astro v7.5.5"><!-- Primary meta --><title>Git常用命令介绍 | Fox Hound</title><meta name="title" content="Git常用命令介绍 | Fox Hound"><meta name="description" content="Git 常用命令介绍 version 0.4 [TOC] 1. 基础说明 git 介绍 Git简介 git 常见概念 - commit: 提交 - commitId: 提交对应的哈希值 - branch: 分支 - HEAD: 头指针 - origin: …"><meta name="author" content="Arno Frost"><link rel="sitemap" href="/sitemap-index.xml"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:site_name" content="Fox Hound"><meta property="og:title" content="Git常用命令介绍 | Fox Hound"><meta property="og:description" content="Git 常用命令介绍 version 0.4 [TOC] 1. 基础说明 git 介绍 Git简介 git 常见概念 - commit: 提交 - commitId: 提交对应的哈希值 - branch: 分支 - HEAD: 头指针 - origin: …"><meta property="og:url" content="https://arnofrost.github.io/posts/git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/"><meta property="og:image" content="https://arnofrost.github.io/default-og.jpg"><!-- Twitter / X --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://arnofrost.github.io/posts/git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/"><meta property="twitter:title" content="Git常用命令介绍 | Fox Hound"><meta property="twitter:description" content="Git 常用命令介绍 version 0.4 [TOC] 1. 基础说明 git 介绍 Git简介 git 常见概念 - commit: 提交 - commitId: 提交对应的哈希值 - branch: 分支 - HEAD: 头指针 - origin: …"><meta property="twitter:image" content="https://arnofrost.github.io/default-og.jpg"><!-- RSS autodiscovery --><link rel="alternate" type="application/rss+xml" title="Fox Hound" href="https://arnofrost.github.io/rss.xml"><!-- Filled at runtime by theme.ts to match the current background colour --><meta name="theme-color" content=""><!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) --><meta property="og:type" content="article"><meta property="article:published_time" content="2019-09-04T04:31:02.000Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Git常用命令介绍 | Fox Hound","datePublished":"2019-09-04T04:31:02.000Z","author":[{"@type":"Person","name":"Arno Frost","url":"https://github.com/ArnoFrost"}]}</script><!--
+      Inline FOUC-prevention script: sets data-theme on <html> before
+      the browser paints. Runs synchronously, no defer/async.
+    --><script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme = stored ?? (prefersDark ? "dark" : "light");
+        const root = document.firstElementChild;
+        root?.setAttribute("data-theme", theme);
+        root?.classList.toggle("dark", theme === "dark");
+        // Expose value so theme.ts can skip re-detection.
+        window.__theme = { value: theme };
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.uf3fb4eh.js"></script><link rel="stylesheet" href="/_astro/Footer.bS5z3iLs.css"><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><style>[data-astro-transition-scope="astro-bztu2lml-1"] { view-transition-name: \5F00\53D1; }@layer astro { ::view-transition-old(\5F00\53D1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(\5F00\53D1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(\5F00\53D1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(\5F00\53D1) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-2"] { view-transition-name: git; }@layer astro { ::view-transition-old(git) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(git) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(git) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(git) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"><a id="skip-to-content" href="#main-content" class="bg-background text-accent absolute inset-s-16 -top-full z-50 px-3 py-2 backdrop-blur-lg transition-all focus:top-4">跳到正文</a><header class="border-border bg-background/85 z-30 w-full border-b backdrop-blur-md transition-colors relative"><div class="home-layout relative flex flex-col items-center justify-between py-3.5 sm:flex-row sm:py-4"><a href="/" class="text-foreground hover:text-accent absolute start-5 top-3.5 inline-flex items-center gap-2 py-1 font-serif text-lg leading-7 font-semibold tracking-tight whitespace-nowrap transition-colors sm:static sm:my-auto sm:text-xl sm:leading-none"><span class="text-accent"><svg width="26" height="26" fill="none" aria-hidden="true" class="shrink-0" viewBox="0 0 40 40"><path fill="#c45d3a" d="m1 2 14 8h10l14-8-5 24-14 12L6 26Z" /><path fill="#f4dfc4" d="M5 21q11-1 15 13 4-14 15-13L20 38Z" /><path fill="#342a24" d="M16 32h8l-4 6ZM9 16l7 3h-4Zm22 0-7 3h4Z" /></svg></span><span>Fox Hound</span></a><nav id="nav-menu" class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"><button id="menu-btn" class="focus-outline self-end p-2 sm:hidden" aria-label="打开菜单" aria-expanded="false" aria-controls="menu-items" data-label-open="打开菜单" data-label-close="关闭菜单"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden" viewBox="0 0 24 24" id="close-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M18 6 6 18M6 6l12 12" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="icon icon-tabler icons-tabler-outline icon-tabler-menu-deep" viewBox="0 0 24 24" id="menu-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 6h16M7 12h13M10 18h10" /></svg></button><ul id="menu-items" class="[&amp;&gt;li&gt;a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&amp;&gt;li]:h-8 [&amp;&gt;li&gt;a]:block [&amp;&gt;li&gt;a]:px-4 [&amp;&gt;li&gt;a]:py-3 [&amp;&gt;li&gt;a]:text-center [&amp;&gt;li&gt;a]:font-medium sm:[&amp;&gt;li&gt;a]:px-2 sm:[&amp;&gt;li&gt;a]:py-1"><li class="col-span-2"><a href="/posts/" class="active-nav">文章</a></li><li class="col-span-2"><a href="/tags/">标签</a></li><li class="col-span-2"><a href="/about/">关于</a></li><li class="col-span-2"><a href="/archives/" title="归档" aria-label="归档" class="group inline-flex items-center gap-1 hover:text-accent focus-outline flex size-full justify-center p-3 sm:relative sm:size-8 sm:p-0"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4" /></svg><span class="sm:sr-only">归档</span></a></li><li class="col-span-1 flex items-center justify-center"><a href="/search/" title="搜索" aria-label="搜索" class="group inline-flex items-center gap-1 hover:text-accent focus-outline relative size-8"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" /></svg><span class="sr-only">搜索</span></a></li><li class="col-span-1 flex items-center justify-center"><button id="theme-btn" class="focus-outline hover:[&amp;&gt;svg]:stroke-accent relative size-12 p-4 sm:size-8" title="切换明暗主题" aria-label="auto" aria-live="polite"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M14.828 14.828a4 4 0 1 0-5.656-5.656 4 4 0 0 0 5.656 5.656M6.343 17.657l-1.414 1.414M6.343 6.343 4.929 4.929M17.657 6.343l1.414-1.414M17.657 17.657l1.414 1.414M4 12H2M12 4V2M20 12h2M12 20v2" /></svg></button></li></ul></nav></div></header><script type="module">function e(){let e=document.querySelector(`#menu-btn`),t=document.querySelector(`#menu-items`),n=document.querySelector(`#menu-icon`),r=document.querySelector(`#close-icon`);if(!e||!t||!n||!r)return;let i=e.dataset.labelOpen??`Open menu`,a=e.dataset.labelClose??`Close menu`;e.addEventListener(`click`,()=>{let o=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,o?`false`:`true`),e.setAttribute(`aria-label`,o?i:a),t.classList.toggle(`hidden`),t.classList.toggle(`grid`),n.classList.toggle(`hidden`),r.classList.toggle(`hidden`)})}function t(){let e=document.getElementById(`skip-to-content`);e&&e.addEventListener(`click`,e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;e.preventDefault();let t=document.getElementById(`main-content`);t&&(t.setAttribute(`tabindex`,`-1`),t.addEventListener(`blur`,()=>t.removeAttribute(`tabindex`),{once:!0}),t.focus(),t.scrollIntoView())})}e(),document.addEventListener(`astro:after-swap`,e),t(),document.addEventListener(`astro:after-swap`,t);</script><div class="app-layout flex items-center justify-start"><a id="back-button" href="/" class="group inline-flex items-center gap-1 hover:text-accent focus-outline hover:text-foreground/75 -ms-2 mt-8 mb-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m15 6-6 6 6 6" /></svg><span>返回</span></a></div><script type="module">function e(){let e=document.querySelector(`#back-button`),t=sessionStorage.getItem(`backUrl`);t&&e&&(e.href=t)}document.addEventListener(`astro:page-load`,e),e();</script><main id="main-content" class="reading-layout" data-pagefind-body><header class="mb-12 pt-5 sm:mb-16"><div class="text-muted-foreground mb-4 flex flex-wrap items-center gap-2.5 text-sm"><div class="text-muted-foreground inline-flex items-center gap-x-1.5"><time class="font-mono tabular-nums text-xs sm:text-[0.8125rem]" datetime="2019-09-04T04:31:02.000Z">2019-09-04</time></div><span aria-hidden="true" class="opacity-40">·</span><span>约 6 分钟阅读</span><span aria-hidden="true" class="opacity-40">·</span><span>Arno Frost</span><span aria-hidden="true" class="text-muted-foreground max-sm:hidden hidden">|</span></div><h1 style="view-transition-name:gitu005e38u007528u00547du004ee4u004ecbu007ecd" class="text-foreground font-serif text-3xl leading-snug font-semibold tracking-tight text-balance sm:text-[2.5rem]">Git常用命令介绍</h1></header><div class="post-body"><nav class="chapters" aria-label="章节目录" data-pagefind-ignore><div class="chapter-label">本文目录</div><button type="button" class="chapter-toggle" aria-expanded="false" aria-controls="chapter-list"><span>目录</span><span data-current></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button><ol id="chapter-list"><li data-group="1"><a href="#git-常用命令介绍"><span aria-hidden="true">01</span><span>Git 常用命令介绍</span></a></li><li data-group="1" class="child"><a href="#1-基础说明"><span aria-hidden="true"></span><span>基础说明</span></a></li><li data-group="1" class="child"><a href="#git-介绍"><span aria-hidden="true"></span><span>git 介绍</span></a></li><li data-group="1" class="child"><a href="#git-常见概念"><span aria-hidden="true"></span><span>git 常见概念</span></a></li><li data-group="1" class="child"><a href="#工作流程"><span aria-hidden="true"></span><span>工作流程</span></a></li><li data-group="1" class="child"><a href="#add命令"><span aria-hidden="true"></span><span>add命令</span></a></li><li data-group="1" class="child"><a href="#gitignore"><span aria-hidden="true"></span><span>.gitignore</span></a></li><li data-group="1" class="child"><a href="#commitcheckout"><span aria-hidden="true"></span><span>commit/checkout</span></a></li><li data-group="1" class="child"><a href="#diff"><span aria-hidden="true"></span><span>diff</span></a></li><li data-group="1" class="child"><a href="#reset"><span aria-hidden="true"></span><span>reset</span></a></li><li data-group="1" class="child"><a href="#clone--fetch--pull"><span aria-hidden="true"></span><span>clone &amp; fetch &amp; pull</span></a></li><li data-group="1" class="child"><a href="#stash"><span aria-hidden="true"></span><span>stash</span></a></li><li data-group="1" class="child"><a href="#2-merge--rebase"><span aria-hidden="true"></span><span>merge &amp; rebase</span></a></li><li data-group="1" class="child"><a href="#3-rebase-常见功能"><span aria-hidden="true"></span><span>rebase 常见功能</span></a></li><li data-group="1" class="child"><a href="#git-pull-rebase"><span aria-hidden="true"></span><span>git pull —rebase</span></a></li><li data-group="1" class="child"><a href="#git-rebase-interactive"><span aria-hidden="true"></span><span>git rebase —interactive</span></a></li><li data-group="1" class="child"><a href="#不要在远程推送分支使用rebase操作"><span aria-hidden="true"></span><span>不要在远程推送分支使用rebase操作</span></a></li><li data-group="1" class="child"><a href="#4-patch--cherry-pick"><span aria-hidden="true"></span><span>patch &amp; cherry-pick</span></a></li><li data-group="1" class="child"><a href="#patch-和diff-的区别"><span aria-hidden="true"></span><span>patch 和diff 的区别</span></a></li><li data-group="1" class="child"><a href="#cherry-pick"><span aria-hidden="true"></span><span>cherry-pick</span></a></li><li data-group="1" class="child"><a href="#5-杂项"><span aria-hidden="true"></span><span>杂项</span></a></li><li data-group="1" class="child"><a href="#协同工作流程"><span aria-hidden="true"></span><span>协同工作流程</span></a></li><li data-group="1" class="child"><a href="#revert"><span aria-hidden="true"></span><span>revert</span></a></li><li data-group="1" class="child"><a href="#git-submodule"><span aria-hidden="true"></span><span>git submodule</span></a></li><li data-group="1" class="child"><a href="#提交规范"><span aria-hidden="true"></span><span>提交规范</span></a></li><li data-group="1" class="child"><a href="#辅助插件类"><span aria-hidden="true"></span><span>辅助插件类</span></a></li><li data-group="1" class="child"><a href="#6-更新日志"><span aria-hidden="true"></span><span>更新日志：</span></a></li></ol></nav><div class="reading-space"><article id="article" class="w-full app-prose max-w-app mx-auto prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"><h2 id="git-常用命令介绍">Git 常用命令介绍</h2>
+<blockquote><p>version 0.4</p></blockquote>
+<p>[TOC]</p>
+<h3 id="1-基础说明">1. 基础说明</h3>
+<h4 id="git-介绍">git 介绍</h4>
+<p><a href="https://www.liaoxuefeng.com/wiki/896043488029600/896067008724000">Git简介</a></p>
+<h4 id="git-常见概念">git 常见概念</h4>
+<ul>
+<li><code>commit</code>: 提交</li>
+<li><code>commitId</code>: 提交对应的哈希值</li>
+<li><code>branch</code>: 分支</li>
+<li><code>HEAD</code>: 头指针</li>
+<li><code>origin</code>: 远端</li>
+<li><code>conflict</code>：冲突</li>
+<li><code>merge</code>: 合并</li>
+<li><code>rebase</code>：变基</li>
+<li><code>fetch</code>: 更新</li>
+</ul>
+<h4 id="工作流程">工作流程</h4>
+<p><img src="/media/15676511913048.jpg" alt="" width="700" height="265" decoding="async"></p>
+<p><strong>Git 可以大概分为三个区</strong>
+Git 本地数据管理，大概可以分为三个区，<code>工作区</code>,<code>暂存区</code>和<code>版本库</code>。</p>
+<ul>
+<li>
+<p><code>工作区</code>（Working Directory）
+是我们直接编辑的地方，例如 Android Studio 打开的项目，记事本打开的文本等，肉眼可见，直接操作。</p>
+</li>
+<li>
+<p><code>暂存区</code>（Stage 或 Index）
+数据暂时存放的区域，可在工作区和版本库之间进行数据的友好交流。</p>
+</li>
+<li>
+<p><code>版本库</code>（commit History）
+存放已经提交的数据，push 的时候，就是把这个区的数据 push 到远程仓库了。</p>
+</li>
+</ul>
+<h4 id="add命令">add命令</h4>
+<ul>
+<li>
+<p><code>git add . </code>：他会监控工作区的状态树，使用它会把工作时的所有变化提交到暂存区，包括文件内容修改(modified)以及新文件(new)，但不包括被删除的文件。（当前目录与子目录）</p>
+</li>
+<li>
+<p><code>git add -u </code>：他仅监控已经被add的文件（即tracked file），他会将被修改的文件提交到暂存区。add -u 不会提交新文件（untracked file）。（git add —update的缩写）</p>
+</li>
+<li>
+<p><code>git add -A</code> ：是上面两个功能的合集（git add —all的缩写）（所有目录）</p>
+</li>
+</ul>
+<h4 id="gitignore">.gitignore</h4>
+<ul>
+<li><a href="https://github.com/github/gitignore">Github:gitignore</a></li>
+</ul>
+<h4 id="commitcheckout">commit/checkout</h4>
+<ul>
+<li>检出分支</li>
+<li>检出文件</li>
+<li>还原文件</li>
+</ul>
+<h4 id="diff">diff</h4>
+<p><code>git diff [&#x3C;options>] [&#x3C;commit>] [--] [&#x3C;path>...]</code></p>
+<h4 id="reset">reset</h4>
+<ul>
+<li><code>git reset</code> : 清空git add 的文件</li>
+<li><code>git reset HEAD</code>：默认mixed模式</li>
+</ul>
+<p><img src="/images/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/upload_f7b0d1ce6201da58cdcd2c983a16ed1c.jpg" alt="" width="700" height="265" decoding="async" loading="lazy"></p>
+<h4 id="clone--fetch--pull">clone &#x26; fetch &#x26; pull</h4>
+<ul>
+<li><code>git clone [-b &#x3C;name>] &#x3C;repository> [&#x3C;directory>]</code></li>
+<li><code>fetch</code>:</li>
+<li><code>pull</code>: fetch + merge</li>
+</ul>
+<h4 id="stash">stash</h4>
+<ul>
+<li>
+<p><code>git stash save "save message"</code>  : 执行存储时，添加备注，方便查找，只有git stash 也要可以的，但查找时不方便识别。</p>
+</li>
+<li>
+<p><code>git stash list</code>  ：查看stash了哪些存储</p>
+</li>
+<li>
+<p><code>git stash show</code> ：显示做了哪些改动，默认show第一个存储,如果要显示其他存贮，后面加<code>stash@{$num}</code>，比如第二个 <code>git stash show stash@{1}</code></p>
+</li>
+<li>
+<p><code>git stash show -p</code> : 显示第一个存储的改动，如果想显示其他存存储，命令：<code>git stash show  stash@{$num}  -p</code> ，比如第二个：<code>git stash show  stash@{1}  -p</code></p>
+</li>
+<li>
+<p><code>git stash apply</code> :应用某个存储,但不会把存储从存储列表中删除，默认使用第一个存储,即stash@{0}，如果要使用其他个，<code>git stash apply stash@{$num}</code> ， 比如第二个：<code>git stash apply stash@{1}</code></p>
+</li>
+<li>
+<p><code>git stash pop</code> ：命令恢复之前缓存的工作目录，将缓存堆栈中的对应stash删除，并将对应修改应用到当前的工作目录下,默认为第一个stash,即stash@{0}，如果要应用并删除其他stash，命令：git stash pop stash@{$num} ，比如应用并删除第二个：git stash pop stash@{1}</p>
+</li>
+<li>
+<p><code>git stash drop stash@{$num}</code> ：丢弃stash@{$num}存储，从列表中删除这个存储</p>
+</li>
+<li>
+<p><code>git stash clear</code> ：删除所有缓存的stash</p>
+</li>
+</ul>
+<h3 id="2-merge--rebase">2. merge &#x26; rebase</h3>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center">说明/方式</th>
+<th align="center">merge</th>
+<th align="center">rebase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">特点</td>
+<td align="center">自动创建一个新的commit,如果合并的时候遇到冲突，仅需要修改后重新commit</td>
+<td align="center">会合并之前的commit历史</td>
+</tr>
+<tr>
+<td align="center">优点</td>
+<td align="center">记录了真实的commit情况，包括每个分支的详情</td>
+<td align="center">得到更简洁的项目历史，去掉了merge commit</td>
+</tr>
+<tr>
+<td align="center">缺点</td>
+<td align="center">因为每次merge会自动产生一个merge commit，所以在使用一些git 的GUI tools，特别是commit比较频繁时，看到分支很杂乱。</td>
+<td align="center">如果合并出现代码问题不容易定位，因为re-write了history</td>
+</tr>
+</tbody>
+</table></div>
+<p>合并时如果出现冲突需要按照如下步骤解决：</p>
+<ul>
+<li>修改冲突部分</li>
+<li>git add</li>
+<li>git rebase —continue/skip</li>
+<li>不要在git add 之后习惯性的执行 git commit命令</li>
+</ul>
+<p><a href="http://gitbook.liuhui998.com/4_2.html">GitBook- rebase&#x26;merge</a></p>
+<h3 id="3-rebase-常见功能">3. rebase 常见功能</h3>
+<p><strong>梳理分支（合并提交，调整顺序，剔除等）</strong></p>
+<h4 id="git-pull-rebase">git pull —rebase</h4>
+<blockquote><p>当我们从远程拉代码的时候如果使用：git pull —rebase，则会以rebase的方式进行更新，而不是默认的merge。</p></blockquote>
+<h4 id="git-rebase-interactive">git rebase —interactive</h4>
+<p><code>git rebase [-i | --interactive] [&#x3C;options>] [--exec &#x3C;cmd>] [--onto &#x3C;newbase>]                [&#x3C;upstream> [&#x3C;branch>]]</code></p>
+<ul>
+<li><code>p</code>：保留当前commit，不做处理。</li>
+<li><code>r</code>：修改commit message。(<code>git commit --amend</code>)</li>
+<li><code>e</code>：修改这个commit作的修改。比如某个commit漏掉了什么配置，想要再提交新的文件; 或者删除一些无用代码，等等都可以用这个命令。</li>
+<li><code>s</code>：保留这个commit的修改，但是把它合并到前一个commit中。</li>
+<li><code>d</code>：删除commit</li>
+</ul>
+<h4 id="不要在远程推送分支使用rebase操作">不要在远程推送分支使用rebase操作</h4>
+<p><a href="https://hellofrank.github.io/2018/04/27/Git-Rebase-%E9%BB%84%E9%87%91%E6%B3%95%E5%88%99%E9%97%AE%E9%A2%98/">Git Rebase 黄金法则问题</a></p>
+<h3 id="4-patch--cherry-pick">4. patch &#x26; cherry-pick</h3>
+<h4 id="patch-和diff-的区别">patch 和diff 的区别</h4>
+<p><a href="https://blog.csdn.net/liuhaomatou/article/details/54410361">如何使用git 生成patch 和打入patch</a></p>
+<p>Git 提供了两种补丁方案，一是用git diff生成的UNIX标准补丁.diff文件，二是git format-patch生成的Git专用.patch 文件。
+<strong>.diff文件只是记录文件改变的内容，不带有commit记录信息,多个commit可以合并成一个diff文件。</strong>
+<strong>.patch文件带有记录文件改变的内容，也带有commit记录信息,每个commit对应一个patch文件。</strong></p>
+<p><a href="https://juejin.im/post/5b5851976fb9a04f844ad0f4">Git 打补丁— patch 和 diff 的使用</a></p>
+<h4 id="cherry-pick">cherry-pick</h4>
+<ul>
+<li>
+<p><code>git cherry-pick [--edit] [-n] [-m parent-number] [-s] [-x] [--ff]  [-S[&#x3C;keyid>]] &#x3C;commit>...</code></p>
+</li>
+<li>
+<p><code>git cherry-pick &#x3C;commitId>...</code></p>
+</li>
+</ul>
+<p><a href="https://learngitbranching.js.org/?NODEMO">git 沙盒模式</a></p>
+<h3 id="5-杂项">5. 杂项</h3>
+<h4 id="协同工作流程">协同工作流程</h4>
+<p><img src="/images/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/upload_bfd7665eab204f38b5b1986c361612b1.jpg" alt="" width="970" height="656" decoding="async" loading="lazy"></p>
+<p><a href="http://www.fwhyy.com/2018/06/Use-the-Merge-Request-working-mode-in-GitLab-in-the-team/">在团队中使用GitLab中的Merge Request工作模式</a></p>
+<p><a href="https://github.com/xirong/my-git/blob/master/git-workflow-tutorial.md">Git工作流指南 - GitHub</a></p>
+<h4 id="revert">revert</h4>
+<p><code>git revert &#x3C;commitId></code></p>
+<h4 id="git-submodule">git submodule</h4>
+<p>初始化
+<code>git submodule init</code>
+添加子仓库
+<code>git submodule add ssh://git@139.219.128.51:5837/zhengrong/CRBluetoothCore_android.git</code>
+更新子仓库
+<code>git submodule foreach git pull</code></p>
+<p><a href="https://segmentfault.com/a/1190000003076028">使用Git Submodule管理子模块</a></p>
+<h4 id="提交规范">提交规范</h4>
+<p><a href="https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines">Angular 团队的规范</a></p>
+<ul>
+<li>标题行: 必填, 描述主要修改类型和内容</li>
+<li>主题内容: 描述为什么修改, 做了什么样的修改, 以及开发的思路等等</li>
+<li>页脚注释: 放 Breaking Changes 或 Closed Issues</li>
+</ul>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="xml"><code><span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#CAECE6">type</span><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">></span><span style="--shiki-light:#24292EFF;--shiki-dark:#D6DEEB">(</span><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#CAECE6">scope</span><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">></span><span style="--shiki-light:#24292EFF;--shiki-dark:#D6DEEB">): </span><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#CAECE6">subject</span><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">></span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#CAECE6">BLANK</span><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA"> LINE></span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#CAECE6">body</span><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">></span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#CAECE6">BLANK</span><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA"> LINE></span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#CAECE6">footer</span><span style="--shiki-light:#24292EFF;--shiki-dark:#7FDBCA">></span></span></code></pre>
+<ul>
+<li><a href="https://juejin.im/post/5b5d50bd5188251b3e646c5c">如何优雅地pull request</a></li>
+<li><a href="https://juejin.im/post/5afc5242f265da0b7f44bee4">优雅的提交你的 Git Commit Message</a></li>
+</ul>
+<h4 id="辅助插件类">辅助插件类</h4>
+<ul>
+<li>
+<p>.gitconfig</p>
+</li>
+<li>
+<p><a href="https://github.com/tj/git-extras/blob/master/Commands.md">GitHub:git-extras</a></p>
+</li>
+<li>
+<p><a href="https://github.com/git-chglog/git-chglog">Github:git-chglog</a>:
+<code>git-chglog v1.10.8..v1.11.0 -> CHANGELOG.md</code></p>
+</li>
+</ul>
+<p><img src="/images/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/upload_a30c37dcfe360d5768ac6c294f43bdf5.jpg" alt="git log" width="2468" height="1444" decoding="async" loading="lazy"></p>
+<p><img src="/images/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/upload_0006f5062812cd866318a12fc317632b.jpg" alt="changlog" width="884" height="985" decoding="async" loading="lazy"></p>
+<h3 id="6-更新日志">6. 更新日志：</h3>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>时间</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>version 0.1</td>
+<td>2019年09月03日21:32:43</td>
+<td>初版</td>
+</tr>
+<tr>
+<td>version 0.2</td>
+<td>2019年09月04日12:34:34</td>
+<td>完善杂项介绍</td>
+</tr>
+<tr>
+<td>version 0.3</td>
+<td>2019年09月05日10:36:54</td>
+<td>添加基础说明，添加部分杂项</td>
+</tr>
+<tr>
+<td>version 0.4</td>
+<td>2022年02月08日17:49:01</td>
+<td>更换图床为Github</td>
+</tr>
+</tbody>
+</table></div></article></div></div><hr class="mt-16 mb-6"><div class="sm:my-8 sm:flex sm:items-start sm:justify-between sm:gap-8"><div class="mt-4 mb-8 flex items-start justify-between gap-4 sm:my-0"><ul class="flex flex-wrap gap-2"><li class="inline-block"><a data-astro-transition-scope="astro-bztu2lml-1" href="/tags/开发/" class="border-border bg-muted/60 text-foreground/85 inline-flex items-center gap-1 rounded-full border transition-colors hover:border-foreground/30 hover:bg-muted hover:text-foreground focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-dashed px-2.5 py-0.5 text-xs font-medium"><span class="text-muted-foreground" aria-hidden="true">#</span><span>开发</span></a></li><li class="inline-block"><a data-astro-transition-scope="astro-bztu2lml-2" href="/tags/git/" class="border-border bg-muted/60 text-foreground/85 inline-flex items-center gap-1 rounded-full border transition-colors hover:border-foreground/30 hover:bg-muted hover:text-foreground focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-dashed px-2.5 py-0.5 text-xs font-medium"><span class="text-muted-foreground" aria-hidden="true">#</span><span>git</span></a></li></ul></div><div class="flex flex-none flex-col items-center justify-center gap-1 sm:items-end"><span class="italic">分享这篇文章：</span><div class="text-center"><a href="https://x.com/intent/post?url=https://arnofrost.github.io/posts/git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/" title="分享到 X" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m4 4 11.733 16H20L8.267 4zM4 20l6.768-6.768m2.46-2.46L20 4" /></svg><span class="sr-only">分享到 X</span></a><a href="https://t.me/share/url?url=https://arnofrost.github.io/posts/git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/" title="分享到 Telegram" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4" /></svg><span class="sr-only">分享到 Telegram</span></a><a href="mailto:?subject=分享文章&amp;body=https://arnofrost.github.io/posts/git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%BB%8B%E7%BB%8D/" title="通过邮件分享这篇文章" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m3 7 9 6 9-6" /></svg><span class="sr-only">通过邮件分享这篇文章</span></a></div></div></div><div data-pagefind-ignore class="my-8 grid grid-cols-1 gap-6 sm:grid-cols-2"><a href="/posts/安卓全局单例刷新token/" class="flex w-full gap-1 hover:opacity-75"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block flex-none rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12h14M5 12l6 6M5 12l6-6" /></svg><div><span>上一篇</span><div class="text-accent/85 text-sm">安卓全局单例刷新Token</div></div></a><a href="/posts/浅析hashmap/" class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"><div><span>下一篇</span><div class="text-accent/85 text-sm">浅析HashMap（上）</div></div><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block flex-none rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12h14M13 18l6-6M13 6l6 6" /></svg></a></div><div class="mt-8 text-end" data-pagefind-ignore><a href="#" class="text-muted-foreground hover:text-accent inline-block py-3 text-sm">返回顶部 ↑</a></div><div class="mt-12" data-pagefind-ignore><aside class="border-border bg-muted/45 mt-10 flex items-start gap-4 rounded-2xl border p-5" aria-label="关于作者"><div class="text-accent mt-0.5 shrink-0"><svg width="26" height="26" fill="none" aria-hidden="true" class="shrink-0" viewBox="0 0 40 40"><path fill="#c45d3a" d="m1 2 14 8h10l14-8-5 24-14 12L6 26Z" /><path fill="#f4dfc4" d="M5 21q11-1 15 13 4-14 15-13L20 38Z" /><path fill="#342a24" d="M16 32h8l-4 6ZM9 16l7 3h-4Zm22 0-7 3h4Z" /></svg></div><div class="min-w-0"><div class="text-foreground font-serif text-base font-semibold">Arno Frost · Fox Hound</div><p class="text-muted-foreground mt-1 text-sm leading-relaxed">少花时间找回昨天的自己，给今天的自己留一点余地，去想昨天还想不到的问题。如果你在实践中有不同视角或反例，欢迎在下方交流。</p></div></aside><section id="giscus-comments" class="border-border mt-10 border-t pt-8" aria-label="评论区"><div class="giscus"></div></section><script data-astro-rerun>
+  (function initGiscus() {
+    const container = document.querySelector("#giscus-comments .giscus");
+    if (!container) return;
+
+    function resolveTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      return current === "dark" ? "dark_dimmed" : "light";
+    }
+
+    function sendTheme(theme) {
+      const iframe = document.querySelector("iframe.giscus-frame");
+      if (!iframe || !iframe.contentWindow) return;
+      iframe.contentWindow.postMessage(
+        { giscus: { setConfig: { theme } } },
+        "https://giscus.app"
+      );
+    }
+
+    container.innerHTML = "";
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", "ArnoFrost/arnofrost.github.io");
+    script.setAttribute("data-repo-id", "MDEwOlJlcG9zaXRvcnk5NDU0ODY0MQ==");
+    script.setAttribute("data-category", "Announcements");
+    script.setAttribute("data-category-id", "DIC_kwDOBaKyoc4DOvB6");
+    script.setAttribute("data-mapping", "pathname");
+    script.setAttribute("data-strict", "0");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute("data-theme", resolveTheme());
+    script.setAttribute("data-lang", "zh-CN");
+    script.setAttribute("data-loading", "lazy");
+    container.appendChild(script);
+
+    if (!window.__giscusThemeObserver) {
+      window.__giscusThemeObserver = new MutationObserver(() => {
+        sendTheme(resolveTheme());
+      });
+      window.__giscusThemeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+    }
+  })();
+</script></div></main><footer class="app-layout mt-auto"><div class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"><div class="flex flex-wrap items-center gap-1"><a href="https://github.com/ArnoFrost" title="Fox Hound on Github" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg><span class="sr-only">Fox Hound on Github</span></a><a href="https://x.com/ArnoFrost" title="Fox Hound on X" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m4 4 11.733 16H20L8.267 4zM4 20l6.768-6.768m2.46-2.46L20 4" /></svg><span class="sr-only">Fox Hound on X</span></a><a href="mailto:arnofrost47@gmail.com" title="Send an email to Fox Hound" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m3 7 9 6 9-6" /></svg><span class="sr-only">Send an email to Fox Hound</span></a></div><div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row"><span>Copyright &#169; 2026</span><span class="hidden sm:inline">&nbsp;|&nbsp;</span><span>Arno Frost.</span></div></div></footer><script type="module">var e=`theme`,t=`light`,n=`dark`,r=window.__theme?.value??(localStorage.getItem(e)||(window.matchMedia(`(prefers-color-scheme: dark)`).matches?n:t));function i(){localStorage.setItem(e,r),a()}function a(){let e=document.firstElementChild;e?.setAttribute(`data-theme`,r),e?.classList.toggle(`dark`,r===n),document.querySelector(`#theme-btn`)?.setAttribute(`aria-label`,r);let t=window.getComputedStyle(document.body).backgroundColor;document.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}function o(){a(),document.querySelector(`#theme-btn`)?.addEventListener(`click`,()=>{r=r===t?n:t,i()})}o(),document.addEventListener(`astro:after-swap`,o),document.addEventListener(`astro:before-swap`,e=>{let t=document.querySelector(`meta[name='theme-color']`)?.getAttribute(`content`);t&&e.newDocument.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,({matches:e})=>{r=e?n:t,i()});</script></body></html><script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.Bd27scrW.js"></script>
